@@ -1,0 +1,273 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/neowise-mark.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/student.css">
+  <link rel="stylesheet" href="/student-courses.css">
+  <script type="module" src="/student.js"></script>
+  <title>Student portal | Neowise EduTech</title>
+</head>
+<body class="student-page">
+  <a class="skip" href="#student-main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <button hidden class="portal-menu-button" type="button" aria-controls="portal-sidebar" aria-label="Student menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2"/></svg></button>
+      <a class="brand" href="/"><span class="brand-motion" aria-hidden="true">
+          <img src="/assets/neowise-mark.png" alt="" width="156" height="111">
+          <video data-src="/assets/neowise-logo-animation.mp4" width="1080" height="1080" preload="none" muted playsinline></video>
+        </span><span>NEOWISE <b>EduTech</b></span></a>
+      <nav aria-label="Student account and support" class="student-header-actions">
+        <button type="button" data-view="profile">Profile</button>
+        <button type="button" data-view="contact">Contact Us</button>
+      </nav>
+      <button class="notification-bell" id="notification-bell" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-controls="notification-dialog" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 0 0-1.9 1.4A6.3 6.3 0 0 0 5.7 9.5v5L3.8 17a1 1 0 0 0 .8 1.6h14.8a1 1 0 0 0 .8-1.6l-1.9-2.5v-5a6.3 6.3 0 0 0-4.4-6.1A2 2 0 0 0 12 2Zm-2.2 18.2a2.3 2.3 0 0 0 4.4 0H9.8Z"/></svg>
+        <span id="notification-count" aria-hidden="true" hidden></span>
+      </button>
+    </div>
+  </header>
+  <main id="student-main" class="wrap student-main">
+    <p class="student-notice" id="startup" role="status">Opening the student portal…</p>
+    <section id="student-preview" class="home-feature" aria-labelledby="preview-title" hidden>
+      <div class="learning-heading"><h1 id="preview-title">Placement programs</h1></div>
+      <div id="preview-posters"></div>
+    </section>
+    <section class="signin-layout" id="student-auth" aria-labelledby="auth-title" hidden>
+      <div class="signin-art">
+        <p class="student-kicker">Neowise EduTech</p>
+        <h2>Your next step<br>starts here.</h2>
+        <p>Keep your student profile handy and find your learning materials in the Neowise app.</p>
+      </div>
+      <div class="signin-panel">
+        <a class="back-link" href="/#edutech">← Explore EduTech programs</a>
+        <p class="student-kicker">Student portal</p>
+        <h1 id="auth-title" tabindex="-1">Student sign in</h1>
+        <p id="auth-copy">Enter your phone number to get a one-time verification code.</p>
+        <p class="student-notice" id="mode-note" hidden></p>
+        <form id="phone-form">
+          <label for="student-phone">Mobile number</label>
+          <input type="tel" id="student-phone" name="phone" autocomplete="tel" placeholder="Enter mobile number" maxlength="32" required aria-describedby="phone-hint">
+          <small id="phone-hint">Use your registered mobile number on any device. Your other devices stay signed in.</small>
+          <label for="signin-email">Email (optional)</label>
+          <input type="email" id="signin-email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="signin-email-hint">
+          <small id="signin-email-hint">For new accounts, this email is saved to your profile.</small>
+          <button class="button student-primary" type="submit">Send OTP <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="otp-form" hidden>
+          <p class="student-notice" id="demo-otp" role="status" hidden>Demo OTP <strong></strong></p>
+          <label for="student-code">One-time code</label>
+          <input id="student-code" name="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{4,10}" maxlength="10" required>
+          <button class="button student-primary" type="submit">Verify and sign in <span aria-hidden="true">→</span></button>
+          <div class="inline-actions"><button type="button" id="change-number">Change number</button><button type="button" id="resend-code">Resend code</button></div>
+        </form>
+        <p class="student-feedback" id="auth-feedback" role="status"></p>
+        <p class="play-fallback"><a class="" href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Get the Neowise EduTech Android app <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+    <section id="student-portal" class="student-portal" aria-label="Student account" hidden>
+      <dialog id="portal-sidebar" class="portal-sidebar" aria-label="Student menu"><button class="drawer-close" aria-label="Close menu">×</button>
+        <div class="student-identity"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></span><div><strong data-student-name>Student</strong><small>Neowise EduTech</small></div></div>
+        <nav aria-label="Student menu" class="student-menu">
+          <div class="menu-group"><strong class="career-label">Learning</strong>
+            <button type="button" data-view="home"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg></span>Home</button>
+            <button type="button" data-view="classes"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM6 10v6q6 5 12 0v-6M22 8v9"/></svg></span>Classes</button>
+            <button type="button" data-view="calendar"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg></span>Calendar</button>
+            <button type="button" data-view="materials"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>Free Material</button>
+            <button type="button" data-view="tests"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 12l3 3 5-6"/></svg></span>Test series</button>
+          </div>
+          <div class="menu-group"><strong class="career-label">Careers</strong>
+            <button type="button" data-view="interviews"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-8l-5 4v-4H5q-2 0-2-2V6q0-2 2-2zM7 9h10M7 13h6"/></svg></span>Interview Updates</button>
+            <button type="button" data-view="jobs"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2zM8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></svg></span>Fresher Jobs</button>
+          </div>
+          <div class="menu-group"><strong class="career-label">Account</strong>
+            <button type="button" data-view="settings"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M13 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></span>Settings</button>
+          </div>
+        </nav>
+        <button class="button student-outline" id="student-signout" type="button">Sign out</button>
+      </dialog>
+      <div class="portal-content">
+        <nav class="page-trail" aria-label="Breadcrumb" hidden>
+          <button type="button" data-view="home">Home</button><span aria-hidden="true">/</span><strong></strong>
+        </nav>
+        <p class="student-feedback" id="portal-feedback" role="status"></p>
+        <section class="student-view" data-panel="home" aria-labelledby="welcome-title">
+          <div class="learning-heading">
+            <h1 id="welcome-title" tabindex="-1">Placement programs</h1>
+          </div>
+          <div class="home-feature">
+            <div id="upcoming" class="content-card" hidden></div>
+            <div id="home-posters">
+              <div class="placement-layout">
+          <section class="course-carousel" aria-label="Placement programs" aria-roledescription="carousel">
+            <div class="learning-posters">
+              <button type="button" class="program-poster mock-poster" data-view="mock">
+                <span class="poster-art"><img src="/assets/mock-interviews-poster.png" alt="" width="610" height="1356"></span>
+                <span class="poster-caption"><span><strong>Mock interviews</strong><small class="next-class">Schedule to be announced</small></span><span class="poster-arrow">Click</span></span>
+              </button>
+              <button type="button" class="program-poster campus-poster" data-view="campus" inert>
+                <span class="poster-art"><img src="/assets/campus-recruitment-poster.png" alt="" width="610" height="1356"></span>
+                <span class="poster-caption"><span><strong>Campus recruitment tests</strong><small class="next-class">Schedule to be announced</small></span><span class="poster-arrow">Click</span></span>
+              </button>
+            </div>
+            <div class="poster-controls">
+              <button type="button" aria-label="Show Mock Interviews" aria-pressed="true"></button>
+              <button type="button" aria-label="Show Campus Recruitment Written Tests" aria-pressed="false"></button>
+              <button type="button" class="poster-toggle" aria-label="Pause slides">Ⅱ</button>
+            </div>
+          </section>
+                <div class="placement-links" aria-label="Course shortcuts">
+                  <button type="button" data-view="classes">
+                    <span class="placement-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM6 10v6q6 5 12 0v-6M22 8v9"/></svg></span>
+                    <span>Browse Upcoming Courses</span><span class="placement-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <a href="/#contact" data-view="contact">
+                    <span class="placement-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q-1 3-7 1Q3 17 2 6z"/></svg></span>
+                    <span>Contact Us</span><span class="placement-arrow" aria-hidden="true">→</span>
+                  </a>
+                  <button type="button" data-view="profile">
+                    <span class="placement-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q0-8 8-8t8 8"/></svg></span>
+                    <span>My Profile</span><span class="placement-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <div class="placement-resources">
+                  <button type="button" class="button student-outline" data-view="materials">Free Material</button>
+                  <button type="button" class="button student-outline" data-view="tests">Test Series</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="student-view content-card contact-details" data-panel="contact" hidden>
+          <h1 tabindex="-1">Contact Us</h1>
+          <p>Neowise EduTech · Student support</p>
+          <a class="button student-primary" href="tel:+917995351695">Call +91 7995351695</a>
+          <address>H. No. 2-94/248, SLN P4<br>Srujana Laxmi Nagar Colony<br>Patelguda, Hyderabad, India</address>
+          <a class="button student-outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=2-94%2F248%20SLN%20P4%20Srujana%20Laxmi%20Nagar%20Colony%20Patelguda%20Hyderabad%20India">Open in Maps ↗</a>
+          <div class="account-links"><button data-view="help">Help</button></div>
+        </section>
+        <section class="student-view content-card" data-panel="classes" hidden></section>
+        <section class="student-view content-card" data-panel="calendar" hidden></section>
+        <section class="student-view content-card" data-panel="jobs" hidden></section>
+        <section class="student-view content-card" data-panel="interviews" hidden></section>
+        <section class="student-view content-card course-workspace" data-panel="learning" aria-label="Course workspace" hidden></section>
+        <section class="student-view content-card" data-panel="materials" aria-labelledby="material-title" hidden>
+          <p class="student-kicker">Learning resources</p><h1 id="material-title" tabindex="-1">Free Material</h1>
+          <div class="subnav" aria-label="Material types"><button type="button" data-material="documents" aria-pressed="true">Documents</button><button type="button" data-material="videos" aria-pressed="false">Videos</button><button type="button" data-material="tests" aria-pressed="false">Tests</button></div>
+          <div id="documents">
+            <label class="resource-search">Search documents<input type="search" id="material-search" placeholder="Search Python or SQL"></label>
+            <p id="material-count" class="resource-count" role="status"></p>
+            <ul class="resource-list">
+              <li><span class="pdf-icon">PDF</span><div><strong>Python IQ.pdf</strong><small>By Neowise EduTech</small></div><a class="student-text-link" href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Open in app <span aria-hidden="true">↗</span></a></li>
+              <li><span class="pdf-icon">PDF</span><div><strong>SQL IQ.pdf</strong><small>By Neowise EduTech</small></div><a class="student-text-link" href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Open in app <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="material-hint">Find these files under Free Material in the Android app.</p>
+          </div>
+          <div id="native-material" hidden><p id="native-material-copy"></p><a class="button student-primary" href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Get the Android app <span aria-hidden="true">↗</span></a></div>
+        </section>
+        <section class="student-view content-card" data-panel="profile" aria-labelledby="profile-title" hidden>
+          <div class="profile-heading"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></span><div>
+            <p class="student-kicker">My Profile</p><h1 id="profile-title" tabindex="-1" data-student-name>Student</h1>
+          </div></div>
+          <div class="subnav profile-tabs" aria-label="Profile sections">
+            <button type="button" data-profile="info" aria-pressed="true">Info</button><button type="button" data-profile="courses" aria-pressed="false">Courses</button><button type="button" data-profile="performance" aria-pressed="false">Performance</button><button type="button" data-profile="payments" aria-pressed="false">Payments</button>
+          </div>
+          <form id="student-profile">
+            <div class="profile-fields">
+              <label>Full name<input name="name" autocomplete="name" maxlength="100" placeholder="Your full name" required></label>
+              <label>Mobile number<input name="contactPhone" type="tel" autocomplete="tel" maxlength="32" placeholder="Enter mobile number"></label>
+              <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></label>
+              <label>Graduation year<input name="graduationYear" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="YYYY" title="Enter a four-digit year"></label>
+              <label class="profile-wide">Preferred course
+                <select name="preferredCourse">
+                  <option value="">Choose a course</option>
+                  <option>Mock Interviews</option>
+                  <option>Campus Recruitment Written Tests</option>
+                </select>
+              </label>
+              <label class="profile-wide">Address<textarea name="address" autocomplete="street-address" rows="2" maxlength="300" placeholder="Street, city, state and PIN code"></textarea></label>
+              <label class="profile-wide"><span>About <small>(optional)</small></span><textarea name="about" rows="2" maxlength="500" placeholder="Your interests or career goals"></textarea></label>
+            </div>
+            <div class="profile-save"><button class="button student-primary" type="submit">Save profile</button><p id="profile-feedback" class="student-feedback" role="status"></p></div>
+          </form>
+          <button class="profile-settings" data-view="settings">Account settings →</button>
+          <div id="native-profile" hidden><p id="native-profile-copy"></p><a class="button student-primary" href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Get the Android app <span aria-hidden="true">↗</span></a></div>
+        </section>
+        <section class="student-view content-card" data-panel="app" aria-labelledby="app-area-title" hidden>
+          <p class="student-kicker">Neowise EduTech</p><h1 id="app-area-title" tabindex="-1"></h1>
+          <p id="app-area-copy"></p>
+          <button class="button student-outline" data-view="contact">Contact us</button>
+          <a class="button student-primary" href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Get the Android app <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="student-view content-card" data-panel="settings" aria-labelledby="settings-title" hidden>
+          <p class="student-kicker">Student account</p><h1 id="settings-title" tabindex="-1">Settings</h1>
+          <p>Use the same registered mobile number and verify a new OTP on each device. Signing out here ends this device’s session.</p>
+          <div class="account-links">
+            <button data-view="privacy">Privacy policy</button>
+            <button data-view="help">How to use the app</button>
+          </div>
+        </section>
+        <section class="student-view content-card" data-panel="privacy" aria-labelledby="privacy-title" hidden>
+          <p class="student-kicker">Student account</p><h1 id="privacy-title" tabindex="-1">Privacy Policy</h1>
+          <p>The web portal uses your verified phone number to sign you in and stores the profile details you choose to save. When SMS sign-in is enabled, your number is sent to the SMS verification provider to deliver a code.</p>
+          <p>You can sign out of this browser in the student menu. For questions about your details, <a href="tel:+917995351695">contact Neowise</a>.</p>
+          <div class="account-links"><button data-view="settings">Settings</button><button data-view="contact">Contact us</button></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog class="student-dialog" id="notification-dialog" aria-labelledby="notification-title">
+    <header class="student-dialog-header"><h2 id="notification-title">Notifications</h2><form method="dialog"><button class="dialog-close" aria-label="Close notifications" autofocus>×</button></form></header>
+    <div class="student-dialog-body">
+      <p id="notification-message" role="status"></p>
+      <ul id="notification-list" class="notification-list"></ul>
+    </div>
+  </dialog>
+    <footer class="student-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <section><h2>Neowise</h2><a href="/">Neowise home</a><a href="/#projects">Projects</a><a href="tel:+917995351695">+91 79953 51695</a><a href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Android app ↗</a></section>
+      </div>
+      <a class="footer-logo" href="/"><img src="/assets/neowise-mark.png" width="62" alt="">NEOWISE <b>EduTech</b></a>
+      <div class="social-share" role="group" aria-label="Share the Neowise app">
+        <a target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dco.amy.bsxdl"><svg viewBox="0 0 24 24"><path d="M14 23V13h3.4l.5-4H14V6.5Q14 5 16 5h2V1h-3Q10 1 10 6v3H7v4h3v10z"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)" title="Share on X (Twitter)" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dco.amy.bsxdl"><svg viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5zM3 21l7.5-8.5M14 10l6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <button id="share-instagram" aria-label="Share or copy link for Instagram" title="Share or copy link for Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></button>
+        <a target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dco.amy.bsxdl"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.2"/><path d="M3 9h4v12H3zM10 9h4v1.5Q21 5 21 15v6h-4v-6q0-5-3-1v7h-4z"/></svg></a>
+      </div>
+      <p id="share-feedback" role="status"></p>
+    </div>
+  </footer>
+<template id="campus-banner"><span class="poster-caption"><span>
+                  <small class="poster-topic">Campus recruitment</small>
+                  <strong>Campus Recruitment <em>Written Tests</em></strong>
+                  <small>Aptitude, reasoning and English</small>
+                </span><span class="poster-arrow">View tests →</span></span>
+                <svg class="poster-graphic" viewBox="0 0 400 340" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="metal">
+                      <stop stop-color="#99500b"/><stop offset=".16" stop-color="#ffe19b"/><stop offset=".28" stop-color="#fff6c1"/><stop offset=".53" stop-color="#eaa133"/><stop offset=".78" stop-color="#aa5608"/><stop offset="1" stop-color="#ffde80"/>
+                    </linearGradient>
+                    <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.4" fill="#382314"/></pattern>
+                  </defs>
+                  <g class="orbit" fill="none" stroke="#ffc458">
+                    <ellipse cx="200" cy="165" rx="195" ry="100" transform="rotate(-25 200 165)"/>
+                    <ellipse cx="200" cy="165" rx="188" ry="97" transform="rotate(-30 200 165)" stroke-dasharray="5 8"/>
+                  </g>
+                  <g transform="rotate(-10 190 170)" fill="url(#metal)">
+                    <rect x="99" y="45" width="183" height="248" rx="14" fill="#102339" stroke="url(#metal)" stroke-width="7"/>
+                    <rect x="143" y="31" width="94" height="30" rx="8"/>
+                    <path d="M128 91h126M128 102h82" stroke="#fcd58c" stroke-width="5"/>
+                    <path d="M168 140h78m-78 46h78m-78 46h78" stroke="#ffe1a0" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M126 138l9 10 19-24m-28 60 9 10 19-24m-28 60 9 10 19-24" stroke="#72ecc2" stroke-width="6" fill="none"/>
+                  </g>
+                  <g transform="rotate(33 297 180)" fill="url(#metal)">
+                    <rect x="281" y="66" width="32" height="190" rx="6" stroke="#ffe7a8" stroke-width="2"/>
+                    <path d="M281 255h32l-16 42z" fill="#ffe1a3"/><path d="M292 284h10l-5 14zM281 91h32v9h-32z" fill="#492c19"/>
+                  </g>
+                </svg></template>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Project dashboard | Neowise EduTech</title>
+  <link rel="icon" href="/assets/neowise-mark.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-emblem"><img src="/assets/neowise-mark.png" alt="" width="900" height="641"></span><span>NEOWISE <b>EduTech</b></span></a>
+      <nav aria-label="Dashboard navigation"><a href="/#projects">View portfolio ↗</a></nav>
+    </div>
+  </header>
+  <main class="wrap dashboard">
+    <p id="loading" role="status">Loading dashboard…</p>
+    <section class="panel auth-panel" id="auth" aria-labelledby="auth-title" hidden>
+      <p class="eyebrow">Portfolio dashboard</p>
+      <h1 id="auth-title">Admin sign in</h1>
+      <p id="auth-intro">Sign in to manage the projects on your landing page.</p>
+      <form id="auth-form">
+        <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+        <label id="setup-field" hidden>Owner setup code<input name="setupCode" type="password" autocomplete="off" maxlength="256"><small>Use the one-time code provided when the site was set up.</small></label>
+        <p class="form-status" id="auth-status" role="status"></p>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+    </section>
+    <section id="owner" aria-labelledby="owner-title" hidden>
+      <div class="dashboard-title">
+        <div><p class="eyebrow">Portfolio dashboard</p><h1 id="owner-title" tabindex="-1">Projects</h1></div>
+        <button id="sign-out" class="button outline" type="button">Sign out</button>
+      </div>
+      <p class="form-status" id="owner-status" role="status"></p>
+      <div class="dashboard-grid">
+        <section class="panel" aria-labelledby="editor-title">
+          <h2 id="editor-title" tabindex="-1">Add a project</h2>
+          <form id="project-form">
+            <label>Project title<input name="title" maxlength="80" required></label>
+            <label>Category<select name="category" required><option value="">Choose a category</option></select></label>
+            <label>Short description<textarea name="description" maxlength="240" rows="3" required></textarea><small>Up to 240 characters.</small></label>
+            <label>Live project link<input name="url" type="url" placeholder="https://your-project.com" maxlength="2000" required></label>
+            <fieldset>
+              <legend>Project thumbnail</legend>
+              <label>Upload an image<input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPEG, WebP or GIF up to 3 MB. You can also paste an image from your clipboard.</small></label>
+              <label>Or paste an image URL<input name="imageUrl" type="url" placeholder="https://…" maxlength="2000"></label>
+              <img id="thumbnail-preview" alt="Project thumbnail preview" hidden>
+            </fieldset>
+            <p class="form-status" id="project-status" role="status"></p>
+            <div class="editor-actions">
+              <button class="button primary" name="action" value="publish">Publish project</button>
+              <button class="button outline" name="action" value="draft">Save draft</button>
+              <button class="text-button" id="reset-editor" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="list-title">
+          <h2 id="list-title">Your projects</h2>
+          <p class="list-status" id="list-status" role="status"></p>
+          <ul class="admin-list" id="admin-list"></ul>
+        </section>
+      </div>
+      <section class="panel testimonials-admin" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Client testimonials</h2>
+        <div class="dashboard-grid">
+          <form id="testimonial-form">
+            <label>Approved quote<textarea name="quote" maxlength="500" rows="3" required></textarea></label>
+            <label>Client name<input name="name" maxlength="80" required></label>
+            <label>Role or company<input name="attribution" maxlength="120"></label>
+            <button class="button primary" type="submit">Publish testimonial</button>
+          </form>
+          <div><p class="list-status" id="testimonial-status" role="status"></p><ul class="admin-list" id="testimonial-list"></ul></div>
+        </div>
+      </section>
+      <section class="panel testimonials-admin" aria-labelledby="student-notices-title">
+        <h2 id="student-notices-title">Student notifications</h2>
+        <form id="student-notice-form">
+          <label>Title<input name="title" maxlength="100" required></label>
+          <label>Message<textarea name="message" maxlength="1000" rows="3" required></textarea></label>
+          <button class="button primary" type="submit">Publish to all students</button>
+          <p class="form-status" id="student-notice-status" role="status"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

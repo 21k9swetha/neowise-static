@@ -1,0 +1,31 @@
+.dashboard { padding-block: clamp(2rem, 6vw, 5.5rem); }
+.dashboard h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1; margin-top: .45rem; }
+.dashboard h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 1rem; }
+.panel { border: 1px solid #395269; background: linear-gradient(155deg, #132941, var(--surface) 75%); padding: clamp(1rem, 3.5vw, 2rem); border-radius: 10px; min-width: 0; }
+.auth-panel { max-width: 490px; margin-inline: auto; }
+.auth-panel > p:nth-of-type(2) { color: var(--muted); margin-block: .9rem 1.3rem; }
+.dashboard-title { display: flex; justify-content: space-between; align-items: end; gap: .6rem; margin-bottom: 1.5rem; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: start; gap: 1rem; }
+.dashboard form { display: grid; gap: 1rem; }
+.dashboard label { display: grid; gap: .35rem; font-size: .88rem; }
+.dashboard small { color: var(--muted); line-height: 1.4; }
+.dashboard input, .dashboard textarea, .dashboard select { min-width: 0; width: 100%; padding: .65rem .7rem; background: var(--ink); color: var(--paper); border: 1px solid #415870; border-radius: 5px; }
+.dashboard textarea { resize: vertical; }
+.dashboard input::file-selector-button { background: #253e52; color: var(--paper); border: 0; padding: .25rem .5rem; margin-right: .5rem; border-radius: 3px; }
+.dashboard fieldset { display: grid; gap: .8rem; border: 1px solid var(--line); border-radius: 5px; margin: 0; min-width: 0; }
+.dashboard legend { color: var(--cyan); font-size: .8rem; padding-inline: .3rem; }
+#thumbnail-preview { width: min(100%, 220px); max-height: 140px; object-fit: cover; border-radius: 4px; }
+.form-status, .list-status { color: var(--cyan); font-size: .86rem; }
+.form-status:empty, .list-status:empty { display: none; }
+#owner-status:not(:empty) { margin-bottom: 1rem; }
+.editor-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.text-button { background: transparent; color: var(--paper); padding: .5rem; border: 0; text-decoration: underline; }
+.dashboard button:disabled { opacity: .6; cursor: wait; }
+.admin-list { padding: 0; margin: 0; list-style: none; }
+.admin-list li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-top: 1px solid var(--line); padding: .8rem 0; }
+.admin-list strong { overflow-wrap: anywhere; }
+.admin-list small { display: block; margin-top: .3rem; }
+.testimonials-admin { margin-top: 1rem; }
+.testimonials-admin .admin-list p { color: var(--muted); font-size: .84rem; margin-top: .3rem; overflow-wrap: anywhere; }
+.testimonials-admin .admin-list button { flex-shrink: 0; }
+@media (max-width: 760px) { .dashboard-grid { grid-template-columns: 1fr; } }
