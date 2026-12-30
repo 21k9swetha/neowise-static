@@ -64,17 +64,12 @@
   align-items: center;
   min-height: 44px;
   padding: 0.55rem 0.95rem;
-  border: 1px solid #73747b;
+  border: 1px solid #202024;
   border-radius: 0.5rem;
-  color: #171719;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-#main #about .founder-profile-actions a:first-child {
-  border-color: #202024;
   background: #202024;
   color: #fff;
+  font-weight: 650;
+  text-decoration: none;
 }
 
 .founder-profile-actions a:hover {

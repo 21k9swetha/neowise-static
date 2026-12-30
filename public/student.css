@@ -455,7 +455,7 @@ body:has(#portal-sidebar[open]) { overflow: hidden; }
 .student-page #student-preview .learning-heading { text-align:left; }
 .student-page .placement-layout { display:block; }
 .student-page .home-feature .course-carousel { width:100%; max-width:none; margin:0; }
-.student-page .placement-links { margin-top:16px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.student-page .placement-links { margin-top:16px; }
 .student-page .placement-links :is(button,a) { min-width:0; padding:12px; min-height:48px; font-size:.9rem; }
 .student-page .placement-resources { margin-top:12px; gap:12px; }
 .student-page.portal-authenticated #home-posters .placement-links,
@@ -526,7 +526,6 @@ body:has(#portal-sidebar[open]) { overflow: hidden; }
  .student-page .student-view.content-card { padding:16px; }
  .student-page .signin-art { display:none; }
  .student-page .signin-layout { grid-template-columns:minmax(0,1fr); }
- .student-page .placement-links { grid-template-columns:minmax(0,1fr); }
  .student-page .profile-fields { grid-template-columns:minmax(0,1fr); gap:16px; }
  .student-page .profile-save .button, .student-page .signin-panel form .button { width:100%; }
  .student-page .student-main .week-grid { display:grid; grid-template-columns:minmax(0,1fr); }
