@@ -1,6 +1,8 @@
 import { createServer } from 'node:http';
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { openDatabase } from './database.js';
 import { categories } from './public/projects.js';
 import { createStudentRouter } from './student.js';
@@ -308,7 +310,7 @@ async function saveProject(body, current) {
 
 const routeStudent = await createStudentRouter({ db, production, host, jsonBody, send, RequestError });
 
-const server = createServer(async (request, response) => {
+export async function handleRequest(request, response) {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'no-referrer');
@@ -474,16 +476,19 @@ const server = createServer(async (request, response) => {
     if (!(error instanceof RequestError)) console.error(error);
     if (!response.headersSent) send(response, error.status || 500, { error: error.status ? error.message : 'Something went wrong. Try again.' });
   }
-});
+}
 
-const ownerExists = Boolean(await findAdmin());
-server.listen(port, host, () => {
-  console.log(`Neowise is running at http://${host}:${server.address().port}`);
-  if (!ownerExists) {
-    if (production) {
-      console.log(setupCode ? 'Owner signup is open with the configured setup code.' : 'Set NEOWISE_SETUP_CODE to enable first-owner signup.');
-    } else {
-      console.log(`Owner setup code: ${setupCode}`);
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const ownerExists = Boolean(await findAdmin());
+  const server = createServer(handleRequest);
+  server.listen(port, host, () => {
+    console.log(`Neowise is running at http://${host}:${server.address().port}`);
+    if (!ownerExists) {
+      if (production) {
+        console.log(setupCode ? 'Owner signup is open with the configured setup code.' : 'Set NEOWISE_SETUP_CODE to enable first-owner signup.');
+      } else {
+        console.log(`Owner setup code: ${setupCode}`);
+      }
     }
-  }
-});
+  });
+}

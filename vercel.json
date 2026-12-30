@@ -1,6 +1,12 @@
 {
-  "framework": null,
-  "buildCommand": "",
-  "outputDirectory": "public",
-  "cleanUrls": true
+  "builds": [
+    {
+      "src": "api/neowise.js",
+      "use": "@vercel/node",
+      "config": { "includeFiles": "public/**" }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/api/neowise.js" }
+  ]
 }
