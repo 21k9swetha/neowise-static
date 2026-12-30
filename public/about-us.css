@@ -124,29 +124,42 @@
 }
 
 @media (max-width: 720px) {
+  .about-main {
+    padding-block-start: 1rem;
+  }
+
   .founder-profile {
     grid-template-columns: minmax(0, 1fr);
     border-radius: 1.25rem;
+    background: #f1f1f3;
   }
 
   .founder-profile-copy {
     padding: clamp(1.25rem, 5.5vw, 2rem);
   }
 
+  .founder-profile-label {
+    margin-bottom: 0.55rem;
+  }
+
   .founder-profile-portrait {
     min-height: 0;
-    aspect-ratio: 7 / 5;
+    aspect-ratio: 1;
     grid-row: 1;
   }
 
   .founder-profile-portrait img {
-    object-position: center 20%;
-    mask-image: linear-gradient(to bottom, #000 86%, transparent);
+    object-position: center top;
+    mask-image: none;
   }
 
   .founder-profile-facts {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 0.75rem;
+  }
+
+  .founder-profile-facts div {
+    justify-content: flex-end;
   }
 }
