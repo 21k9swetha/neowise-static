@@ -1,0 +1,152 @@
+#main #about.about-page {
+  max-width: 71rem;
+  margin-inline: auto;
+}
+
+.founder-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: linear-gradient(110deg, #f1f1f3 40%, #d1d2d5);
+  color: #171719;
+  margin-block-end: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.founder-profile-copy {
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  padding: clamp(2rem, 4.5vw, 4rem);
+  padding-inline-end: clamp(1.25rem, 3vw, 3rem);
+}
+
+.founder-profile-label {
+  margin: 0 0 1rem;
+  font-weight: 650;
+  color: #48494f;
+}
+
+#main #about-title {
+  margin: 0;
+  color: #171719;
+  font: 600 clamp(2rem, 3.85vw, 3.5rem)/1.02 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+#about-title span {
+  display: block;
+  margin-top: 0.3em;
+  color: #57585e;
+  font-size: 0.65em;
+  letter-spacing: -0.025em;
+}
+
+.founder-profile .founder-profile-bio {
+  max-width: 38ch;
+  margin: 1.3rem 0 0;
+  color: #393a40;
+  line-height: 1.6;
+}
+
+.founder-profile-actions, .founder-profile-facts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.founder-profile-actions {
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+#main #about .founder-profile-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid #73747b;
+  border-radius: 0.5rem;
+  color: #171719;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+#main #about .founder-profile-actions a:first-child {
+  border-color: #202024;
+  background: #202024;
+  color: #fff;
+}
+
+.founder-profile-actions a:hover {
+  text-decoration: underline;
+}
+
+.founder-profile-facts {
+  gap: 1rem 2rem;
+  margin: 1.75rem 0 0;
+}
+
+.founder-profile-facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+
+.founder-profile-facts dt {
+  color: #48494f;
+  font-size: 0.875rem;
+}
+
+.founder-profile-facts dd {
+  margin: 0;
+  font: 600 1.85rem/1 Georgia, serif;
+}
+
+.founder-profile-portrait {
+  position: relative;
+  min-height: 31rem;
+}
+
+.founder-profile-portrait img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 23%;
+  mask-image: linear-gradient(to right, transparent, #000 23%);
+}
+
+.about-page-copy {
+  max-width: 74ch;
+  margin-inline: auto;
+}
+
+@media (max-width: 720px) {
+  .founder-profile {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 1.25rem;
+  }
+
+  .founder-profile-copy {
+    padding: clamp(1.25rem, 5.5vw, 2rem);
+  }
+
+  .founder-profile-portrait {
+    min-height: 0;
+    aspect-ratio: 7 / 5;
+    grid-row: 1;
+  }
+
+  .founder-profile-portrait img {
+    object-position: center 20%;
+    mask-image: linear-gradient(to bottom, #000 86%, transparent);
+  }
+
+  .founder-profile-facts {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0.75rem;
+  }
+}
