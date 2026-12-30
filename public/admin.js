@@ -8,6 +8,8 @@ const ownerStatus = document.querySelector('#owner-status');
 const testimonialForm = document.querySelector('#testimonial-form');
 const testimonialStatus = document.querySelector('#testimonial-status');
 const testimonialList = document.querySelector('#testimonial-list');
+const inquiryList = document.querySelector('#expert-inquiries-list');
+const inquiryStatus = document.querySelector('#expert-inquiries-status');
 const studentNoticeForm = document.querySelector('#student-notice-form');
 const studentNoticeStatus = document.querySelector('#student-notice-status');
 const projectForm = document.querySelector('#project-form');
@@ -72,7 +74,33 @@ async function showOwner(moveFocus = false) {
   authPanel.hidden = true;
   owner.hidden = false;
   if (moveFocus) document.querySelector('#owner-title').focus();
-  await Promise.all([loadProjects(), loadTestimonials()]);
+  await Promise.all([loadProjects(), loadTestimonials(), loadExpertInquiries()]);
+}
+
+async function loadExpertInquiries() {
+  inquiryStatus.textContent = 'Loading inquiries…';
+  try {
+    const inquiries = await api('expert-inquiries');
+    if (owner.hidden) return;
+    inquiryList.replaceChildren(...inquiries.map(inquiry => {
+      const item = document.createElement('li');
+      const details = document.createElement('div');
+      const name = document.createElement('strong');
+      const contact = document.createElement('p');
+      const message = document.createElement('p');
+      const received = document.createElement('small');
+      name.textContent = inquiry.name;
+      contact.textContent = inquiry.email + ' · ' + inquiry.phone;
+      message.textContent = inquiry.message;
+      received.textContent = new Date(inquiry.created_at).toLocaleString();
+      details.append(name, contact, message, received);
+      item.append(details);
+      return item;
+    }));
+    inquiryStatus.textContent = inquiries.length ? '' : 'No inquiries yet.';
+  } catch (error) {
+    if (!owner.hidden) inquiryStatus.textContent = error.message;
+  }
 }
 
 authForm.addEventListener('submit', async event => {
@@ -101,6 +129,8 @@ document.querySelector('#sign-out').addEventListener('click', async event => {
     testimonialForm.reset();
     testimonialList.replaceChildren();
     testimonialStatus.textContent = '';
+    inquiryList.replaceChildren();
+    inquiryStatus.textContent = '';
     studentNoticeForm.reset();
     studentNoticeStatus.textContent = '';
     ownerStatus.textContent = '';

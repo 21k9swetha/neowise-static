@@ -371,7 +371,10 @@ export function createCourseWorkspace(root, showMainView, api) {
     ${page === 'course' || (courseKey === 'campus' && page === 'tests') ? stateDialog(purchaseState) : ''}`;
     const start = root.querySelector('[data-course-action="start-sample"]');
     if (start) start.disabled = true;
-    if (focus) root.querySelector('h1').focus();
+    if (focus) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      root.querySelector('h1').focus({ preventScroll: true });
+    }
     if (page === 'lesson') loadLesson(lessonKey, root.querySelector('.mock-video-player'));
   }
 

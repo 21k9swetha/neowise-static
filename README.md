@@ -1,10 +1,11 @@
 # Neowise EduTech
 
-A public landing page and owner-only project dashboard. Requires Node.js 24 or later and uses the built-in SQLite driver. No dependency installation is required.
+A public landing page and owner-only project dashboard. Requires Node.js 24 or later. Local development uses the built-in SQLite driver, and Vercel uses Neon Postgres.
 
 ## Run locally
 
 ```sh
+npm ci
 npm start
 ```
 
@@ -32,6 +33,14 @@ To deliver real SMS codes, configure `TWILIO_VERIFY_SERVICE_SID`, `TWILIO_API_KE
 
 ## Hosting
 
+On Vercel, connect a Neon Postgres database to the project so the production environment receives `DATABASE_URL`. The app creates its tables and seeds the initial public portfolio on first startup. Configure `NEOWISE_PUBLIC_ORIGIN` and `NEOWISE_SETUP_CODE` for production as described below. Keep local SQLite files and credentials out of deployments.
+
 Run the Node app behind an HTTPS proxy with `NODE_ENV=production`, `NEOWISE_PUBLIC_ORIGIN` set to the site's HTTPS origin, and a persistent writable directory configured via `NEOWISE_DATA_DIR`. Set a strong random `NEOWISE_SETUP_CODE` as a server secret for first-owner signup, then remove it from the host environment after the account exists. Preserve the SQLite data directory across deployments. `PORT` defaults to 3000 and `HOST` defaults to 0.0.0.0 in production.
 
 The forest crop, Neowise artwork, project thumbnails, and contact details use the supplied references. The homepage hero uses two generated editorial images to introduce EduTech and Solutions.
+
+## Public website SEO and portal layout
+
+The public website uses one shared navigation and footer template. Signed-in students have a persistent workspace sidebar on wide screens and a modal menu on compact screens. Course, profile, calendar, test and report components remain connected to the existing routes and APIs.
+
+The six public pages have unique titles and descriptions. `/robots.txt` links to `/sitemap.xml` when the canonical origin is configured; the sitemap lists only public pages. Set `NEOWISE_PUBLIC_ORIGIN` to the chosen HTTPS production origin (Vercel production URL is a fallback). `/student` and `/admin` retain `noindex`. Review the rendered canonical and sitemap after deploying; local checks do not establish live search indexing.

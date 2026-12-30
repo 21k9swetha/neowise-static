@@ -58,10 +58,10 @@ function dashboard() {
   const next = rows.find(item => !item.demo);
   const upcoming = document.querySelector('#upcoming');
   const entries = rows.filter(item => item === next || item.demo);
-  upcoming.hidden = !entries.length;
+  upcoming.hidden = false;
   upcoming.innerHTML = `<div class="planner-actions"><strong>Upcoming</strong>
     <button class="button student-outline" data-go="calendar">Calendar</button></div>
-    ${entries.map(eventRow).join('')}`;
+    ${entries.length ? entries.map(eventRow).join('') : '<p class="schedule-empty">No confirmed upcoming classes or interviews. Open Calendar to check schedules.</p>'}`;
   for (const key of Object.keys(programs)) {
     const caption = panel('home').querySelector(`[data-view="${key}"] .poster-caption > span`);
     let info = caption.querySelector('.next-class');

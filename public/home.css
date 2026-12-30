@@ -184,6 +184,10 @@ dialog::backdrop { background: #071b32aa; }
 .program-links a { background: #214d37; border-color: #628369; color: #e0eddf; }
 .program-links a:hover { background: #315e45; }
 .program-links strong { color: #f1f7e5; }
+.course-catalog .program-links, .testimonial-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.testimonial-list blockquote { margin: 0 0 .75rem; }
+#about.about-page { margin-top: 0; padding-block: 0; border-top: 0; }
+.about-page p + p, .about-page p + h2 { margin-top: 1rem; }
 #projects-title::before { background: #6c995d; }
 #projects .ventures article:nth-child(1) { --accent: #57865a; }
 #projects .ventures article:nth-child(2) { --accent: #809c54; }
@@ -244,4 +248,34 @@ dialog::backdrop { background: #071b32aa; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slides { transition: none; }
+}
+
+/* Public content polish: repeat the site's spacing rhythm without changing the homepage identity. */
+main .section-heading > :is(h1,h2) { min-width:0; overflow-wrap:anywhere; }
+main .section-heading > h1 { font:650 clamp(1.9rem,4vw,3.1rem)/1.13 "Segoe UI",sans-serif; letter-spacing:-.035em; }
+main .service-cards article { min-width:0; overflow-wrap:anywhere; }
+main .service-cards article h2 { margin:.85rem 0 .35rem; font:650 1.12rem/1.35 "Segoe UI",sans-serif; letter-spacing:0; color:#173d2a; }
+main .program-links a { min-width:0; overflow-wrap:anywhere; }
+main .program-links strong { gap:8px; }
+main .program-links strong > span { flex:none; }
+main .hero-actions .button, main .section-heading > a, main #about a { min-height:44px; }
+main .section-heading > a, main #about a { display:inline-flex; align-items:center; }
+main .hero-slide-controls button { width:44px; height:44px; }
+main #about.about-page { max-width:74ch; }
+main .about-page h2 { font:650 1.35rem/1.35 "Segoe UI",sans-serif; letter-spacing:0; }
+main .about-page li { margin-block:8px; }
+main #free-content .service-cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+main #testimonials .service-cards { align-items:stretch; }
+main .testimonial-list article { min-width:0; }
+main .testimonial-list blockquote { line-height:1.65; }
+main .testimonial-list article > p { font-weight:600; color:#21543a; }
+@media(max-width:620px) {
+ main .hero-actions .button { min-width:0; text-align:center; }
+ main .service-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ main .program-band { border-radius:0; }
+ main .program-links a { padding:16px; }
+}
+@media(max-width:420px) {
+ main .service-cards { grid-template-columns:minmax(0,1fr); }
+ main .hero-actions .button { width:100%; }
 }

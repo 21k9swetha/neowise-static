@@ -10,10 +10,27 @@ const authFeedback = $('#auth-feedback');
 const portalFeedback = $('#portal-feedback');
 const menuButton = $('.portal-menu-button');
 const sidebar = $('#portal-sidebar');
+const workspaceWide = matchMedia('(min-width: 961px)');
+function syncWorkspaceNavigation() {
+  const active = document.body.classList.contains('portal-authenticated');
+  if (!active || !workspaceWide.matches) {
+    if (sidebar.open && sidebar.getAttribute('role') === 'complementary') sidebar.close();
+    sidebar.removeAttribute('role');
+    menuButton.hidden = !active;
+    menuButton.setAttribute('aria-expanded', String(sidebar.open));
+    return;
+  }
+  if (sidebar.matches(':modal')) sidebar.close();
+  sidebar.setAttribute('role', 'complementary');
+  if (!sidebar.open) sidebar.show();
+  menuButton.hidden = true;
+  menuButton.setAttribute('aria-expanded', 'false');
+}
+workspaceWide.addEventListener('change', syncWorkspaceNavigation);
 const profileFeedback = $('#profile-feedback');
 const courseViews = new Set(['mock', 'campus', 'store', 'tests']);
 const pageTitles = {
-  home: 'Home', classes: 'Courses', calendar: 'Calendar', mock: 'Mock interviews',
+  home: 'Overview', classes: 'Courses & classes', calendar: 'Calendar', mock: 'Mock interviews',
   campus: 'Campus recruitment tests', store: 'Course store', tests: 'Test series',
   materials: 'Free material', downloads: 'Offline downloads', interviews: 'Interview updates',
   jobs: 'Fresher jobs', testimonials: 'Student testimonials', profile: 'Profile',
@@ -63,6 +80,7 @@ function resetAuth() {
 }
 
 function showAuth(mode) {
+  document.body.classList.remove('portal-authenticated');
   menuButton.hidden = true;
   sidebar.close();
   $('#student-portal').hidden = true;
@@ -71,7 +89,7 @@ function showAuth(mode) {
   for (const timing of carousel.querySelectorAll('.next-class')) timing.textContent = 'Schedule to be announced';
   $('#student-preview').hidden = false;
   $('#student-auth').hidden = false;
-  bell.hidden = false;
+  bell.hidden = true;
   bell.removeAttribute('aria-haspopup');
   clearInterval(noticeTimer);
   if (noticeDialog.open) noticeDialog.close();
@@ -94,6 +112,7 @@ function showAuth(mode) {
 
 function updateProfile(student) {
   const name = student.name || 'Student';
+  $('#profile-completion').hidden = Boolean(student.name);
   for (const node of document.querySelectorAll('[data-student-name]')) node.textContent = name;
   for (const field of profileForm.elements) {
     if (!field.name) continue;
@@ -133,11 +152,12 @@ function showView(view, focus = true, record = true) {
     $('#app-area-copy').textContent = appArea[1];
   }
   for (const section of document.querySelectorAll('[data-panel]')) section.hidden = section !== panel;
-  for (const control of document.querySelectorAll('nav button[data-view]')) {
-    if (control.dataset.view === view) control.setAttribute('aria-current', 'page');
+  const navView = ['mock', 'campus', 'store'].includes(view) ? 'classes' : view;
+  for (const control of document.querySelectorAll('.student-menu button[data-view]')) {
+    if (control.dataset.view === navView) control.setAttribute('aria-current', 'page');
     else control.removeAttribute('aria-current');
   }
-  sidebar.close();
+  if (sidebar.matches(':modal')) sidebar.close();
   menuButton.setAttribute('aria-expanded', 'false');
   if (courseView) courseWorkspace.open(view, focus);
   else {
@@ -152,12 +172,14 @@ function showPortal(student, focus = true) {
   challenge = '';
   verifiedPhone = '';
   $('#home-posters').append($('.placement-layout'));
+  portalFeedback.textContent = '';
   $('#student-preview').hidden = true;
   $('#student-auth').hidden = true;
   initPlanner(student.phone, showView);
   updateProfile(student);
-  menuButton.hidden = false;
+  document.body.classList.add('portal-authenticated');
   $('#student-portal').hidden = false;
+  syncWorkspaceNavigation();
   bell.hidden = false;
   bell.setAttribute('aria-haspopup', 'dialog');
   clearInterval(noticeTimer);
@@ -285,9 +307,7 @@ otpForm.addEventListener('submit', async event => {
     phoneForm.reset();
     otpForm.reset();
     showPortal(student);
-    if (!student.name) {
-      portalFeedback.textContent = 'Open Profile to add your details.';
-    }
+    portalFeedback.textContent = '';
   } catch (error) {
     authFeedback.textContent = error.message;
   } finally {
@@ -331,6 +351,7 @@ for (const control of document.querySelectorAll('[data-view]')) {
   });
 }
 menuButton.addEventListener('click', () => {
+  if (workspaceWide.matches || sidebar.open) return;
   sidebar.showModal();
   sidebar.scrollTop = 0;
   menuButton.setAttribute('aria-expanded', 'true');
@@ -338,7 +359,7 @@ menuButton.addEventListener('click', () => {
 sidebar.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
 $('.drawer-close').addEventListener('click', () => sidebar.close());
 sidebar.addEventListener('click', event => {
-  if (event.target === sidebar && event.clientX > sidebar.getBoundingClientRect().right) sidebar.close();
+  if (sidebar.matches(':modal') && event.target === sidebar && event.clientX > sidebar.getBoundingClientRect().right) sidebar.close();
 });
 
 $('#share-instagram').addEventListener('click', async () => {
@@ -420,53 +441,3 @@ try {
 } catch (error) {
   $('#startup').textContent = 'The student portal could not load. Refresh to try again.';
 }
-
-function setupCourseCarousel() {
-  const carousel = document.querySelector('.course-carousel');
-  const slides = [...carousel.querySelectorAll('.program-poster')];
-  const dots = [...carousel.querySelectorAll('[aria-pressed]')];
-  const toggle = carousel.querySelector('.poster-toggle');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches;
-  let current = 0;
-  let timer;
-
-  function schedule() {
-    clearTimeout(timer);
-    const stopped = paused || document.hidden || carousel.closest('[hidden]') ||
-      slides.includes(document.activeElement);
-    carousel.classList.toggle('paused', Boolean(stopped));
-    toggle.textContent = paused ? '▶' : 'Ⅱ';
-    toggle.setAttribute('aria-label', paused ? 'Play slides' : 'Pause slides');
-    if (!stopped) timer = setTimeout(() => showSlide((current + 1) % slides.length), 6000);
-  }
-
-  function showSlide(index) {
-    current = index;
-    slides.forEach((slide, i) => {
-      slide.inert = i !== index;
-      dots[i].setAttribute('aria-pressed', String(i === index));
-    });
-    schedule();
-  }
-
-  dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    schedule();
-  });
-  motion.addEventListener('change', () => {
-    paused = motion.matches;
-    schedule();
-  });
-  carousel.addEventListener('focusin', schedule);
-  carousel.addEventListener('focusout', () => queueMicrotask(schedule));
-  document.addEventListener('visibilitychange', schedule);
-  const observer = new MutationObserver(schedule);
-  for (const node of [document.querySelector('[data-panel="home"]'), document.querySelector('#student-portal'), document.querySelector('#student-preview')]) {
-    observer.observe(node, { attributes: true, attributeFilter: ['hidden'] });
-  }
-  showSlide(0);
-}
-
-setupCourseCarousel();

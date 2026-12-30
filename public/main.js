@@ -15,7 +15,7 @@ async function published(path) {
   return [];
 }
 
-const [projects, testimonials] = await Promise.all([published('/api/projects'), published('/api/testimonials')]);
+const projects = await published('/api/projects');
 for (const project of projects) {
   const card = [...document.querySelectorAll('[data-project]')].find(node => node.dataset.project === project.title);
   if (card) {
@@ -27,14 +27,6 @@ for (const project of projects) {
     document.querySelector('.ventures').append(createProjectCard(project));
   }
 }
-const list = document.querySelector('.testimonial-list');
-for (const item of testimonials) {
-  const quote = document.createElement('blockquote');
-  quote.textContent = '“' + item.quote + '” — ' + [item.name, item.attribution].filter(Boolean).join(' · ');
-  list.append(quote);
-  list.hidden = false;
-}
-
 const projectObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.isIntersecting) {

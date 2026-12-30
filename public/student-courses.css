@@ -193,3 +193,107 @@
 .program-poster .poster-caption { display: flex; justify-content: space-between; align-items: center; padding: .75rem; gap: .6rem; text-align: left; font-size: .9rem; }
 .program-poster .poster-arrow { color: #125890; font-weight: 700; }
 @container(max-width:540px) { .detail-banner .poster-caption { align-items: center; } }
+
+/* Shared course, test and report components, aligned with Neowise's green workspace. */
+.student-page .course-carousel .learning-posters {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; overflow:visible; border:0; border-radius:0;
+  background:transparent; box-shadow:none;
+}
+.student-page .course-carousel .program-poster {
+  grid-area:auto; position:relative; transform:none; transition:none; align-items:stretch; min-width:0; padding:0; overflow:hidden;
+  border:1px solid var(--portal-line); border-radius:14px; background:white; color:var(--portal-ink); text-align:left; box-shadow:0 3px 12px #173d2a0b;
+}
+.student-page .course-carousel .program-poster:hover { border-color:#78a383; box-shadow:0 5px 16px #173d2a16; }
+.student-page .home-feature .program-poster .poster-art { border-radius:0; }
+.student-page .home-feature .program-poster .poster-caption { min-height:80px; gap:8px; padding:16px; align-items:center; }
+.student-page .home-feature .program-poster .poster-caption > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.student-page .home-feature .program-poster .poster-caption strong { font-size:1rem; font-weight:650; }
+.student-page .home-feature .program-poster .poster-caption small { font-size:.82rem; color:var(--portal-muted); }
+.student-page .home-feature .program-poster .poster-arrow { min-height:44px; flex:none; padding:10px; text-align:center; display:grid; place-items:center; font-size:.84rem; border:1px solid #a8c99f; border-radius:8px; color:#173d2a; background:#e6efdb; }
+.student-page .course-workspace { width:100%; max-width:none; }
+.student-page .course-workspace :is(h2,h3) { color:var(--portal-ink); font-weight:650; }
+.student-page .course-workspace h3 { font-size:1rem; }
+.student-page .course-header { margin:0 0 20px; }
+.student-page .course-header h1 { margin-top:8px; font-size:clamp(1.6rem,2.5vw,2.25rem); }
+.student-page .course-back { min-height:44px; color:var(--portal-accent); padding:8px 0; font-size:.9rem; }
+.student-page .course-box { border-top-color:var(--portal-line); padding-top:20px; margin-top:20px; }
+.student-page .course-box > h2 { margin-bottom:12px; }
+.student-page .course-summary { background:#f5f9f3; border-color:var(--portal-line); padding:16px; gap:16px; }
+.student-page :is(.course-summary,.course-box) p, .student-page .course-muted, .student-page .course-empty { color:var(--portal-muted); font-size:.94rem; line-height:1.65; }
+.student-page .course-tags li { background:#e5efdf; border-color:#c7dbc3; color:#28593e; font-size:.82rem; }
+.student-page .course-catalog { gap:12px; margin-top:20px; }
+.student-page .catalog-row { background:#f9fbf8; border-color:var(--portal-line); padding:12px; gap:12px; color:var(--portal-accent); }
+.student-page .catalog-row strong, .student-page .course-material-list li strong { color:var(--portal-ink); font-size:.98rem; }
+.student-page .catalog-row small, .student-page .course-material-list li small { color:var(--portal-muted); font-size:.86rem; }
+.student-page .course-material-list li { min-width:0; border-color:var(--portal-line); padding-block:12px; gap:12px; }
+.student-page .course-material-list li > * { min-width:0; overflow-wrap:anywhere; }
+.student-page .course-pricing, .student-page .course-purchase, .student-page .purchase-location { background:#f5f9f3; border-color:var(--portal-line); color:var(--portal-ink); padding:16px; }
+.student-page .course-pricing :is(dt,del), .student-page .course-purchase small { color:var(--portal-muted); }
+.student-page .course-pricing strong, .student-page .course-purchase strong { color:var(--portal-ink); }
+.student-page .course-purchase.mock-purchase { background:#173d2a; border-color:#173d2a; }
+.student-page .mock-purchase :is(strong,small,del) { color:#fff; }
+.student-page .purchase-location { min-height:48px; }
+.student-page .campus-facts div { background:#f5f9f3; border-color:var(--portal-accent); }
+.student-page .campus-facts :is(dt,dd) { color:var(--portal-ink); }
+.student-page .learning-shortcuts { justify-content:flex-start; gap:12px; margin-top:20px; }
+.student-page .sample-option { min-height:48px; padding:12px; background:#f9fbf8; border-color:#b6cbb7; color:var(--portal-ink); cursor:pointer; }
+.student-page .sample-option:has(input:checked) { background:#e5efdf; border-color:var(--portal-accent); }
+.student-page .sample-option input, .student-page .sample-agreement input { accent-color:var(--portal-accent); }
+.student-page .sample-agreement { min-height:44px; }
+.student-page .sample-options legend { color:var(--portal-ink); font-size:1rem; }
+.student-page .course-box .report-score { display:flex; align-items:baseline; justify-content:center; gap:8px; color:var(--portal-muted); padding:20px; margin:0 0 20px; background:#e9f2e3; border-radius:12px; font-size:1.1rem; }
+.student-page .course-box .report-score strong { color:var(--portal-accent); font-variant-numeric:tabular-nums; font-size:clamp(2.2rem,5vw,3.2rem); }
+.student-page .report-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); gap:12px; margin:16px 0; }
+.student-page .report-grid div { padding:16px; border:1px solid var(--portal-line); border-radius:10px; background:#f6f9f4; }
+.student-page .report-grid :is(dt,dd) { color:var(--portal-ink); overflow-wrap:anywhere; }
+.student-page .report-grid dt { font-size:.88rem; }
+.student-page .report-grid dd { font-size:1.12rem; font-weight:650; font-variant-numeric:tabular-nums; }
+.student-page .course-box .solution-note { padding:16px; background:#e9f2e3; border-radius:10px; color:var(--portal-ink); }
+.student-page .career-results article { border-color:var(--portal-line); }
+@media(max-width:680px) {
+ .student-page .course-carousel .learning-posters { grid-template-columns:minmax(0,1fr); gap:16px; }
+ .student-page .course-carousel .program-poster { max-width:470px; margin:0 auto; }
+ .student-page .course-summary { grid-template-columns:minmax(76px,105px) minmax(0,1fr); padding:12px; gap:12px; }
+ .student-page .course-material-list li { grid-template-columns:auto minmax(0,1fr); }
+ .student-page .course-material-list li > :last-child:not(:nth-child(2)) { grid-column:2; justify-self:start; }
+ .student-page .learning-shortcuts { justify-content:stretch; }
+ .student-page .learning-shortcuts .button { flex:1 1 140px; }
+ .student-page .course-purchase .button { width:100%; }
+ .student-page .report-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:360px) {
+ .student-page .report-grid div { padding:12px; }
+ .student-page .course-summary { grid-template-columns:1fr; }
+ .student-page .course-summary .poster-art { max-width:140px; }
+}
+
+/* Signed-in students get a compact program catalog instead of full-page advert posters. */
+.student-page.portal-authenticated .course-carousel .program-poster {
+ display:grid; grid-template-columns:minmax(80px,28%) minmax(0,1fr); align-items:stretch;
+ min-height:172px; max-width:none; margin:0;
+}
+.student-page.portal-authenticated .course-carousel .program-poster .poster-art {
+ aspect-ratio:auto; width:100%; height:100%; min-height:172px; background:#e7eee4;
+}
+.student-page.portal-authenticated .course-carousel .program-poster .poster-art img {
+ top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%;
+}
+.student-page.portal-authenticated .course-carousel .program-poster .poster-caption {
+ display:grid; grid-template-columns:minmax(0,1fr); justify-content:start; align-content:center; gap:12px; padding:16px;
+}
+.student-page .program-description { display:block; color:var(--portal-muted); line-height:1.45; font-size:.88rem; margin-top:8px; }
+.student-page.portal-authenticated .course-carousel .program-poster .poster-arrow { width:fit-content; max-width:100%; padding:8px 12px; }
+.student-page:not(.portal-authenticated) .course-carousel .program-description { display:none; }
+@media(max-width:680px) {
+ .student-page.portal-authenticated .course-carousel .program-poster { grid-template-columns:minmax(80px,30%) minmax(0,1fr); min-height:164px; }
+ .student-page.portal-authenticated .course-carousel .program-poster .poster-art { min-height:164px; }
+ .student-page.portal-authenticated .course-carousel .program-poster .poster-caption { padding:12px; gap:8px; }
+}
+
+/* Crop the supplied poster references to their actual program artwork at thumbnail size. */
+.student-page.portal-authenticated .course-carousel .program-poster .poster-art {
+ align-self:center; aspect-ratio:488 / 611; width:calc(100% - 16px); height:auto; min-height:0; margin:8px; border-radius:8px;
+}
+.student-page.portal-authenticated .course-carousel .program-poster .poster-art img {
+ position:absolute; width:125%; max-width:none; height:auto; top:-26%; left:var(--poster-left); object-fit:unset;
+}

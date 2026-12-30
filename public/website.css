@@ -77,6 +77,21 @@
 body:has(#site-menu[open]) { overflow: hidden; }
 .website-footer h2 { margin-bottom: 1rem; font: 650 1.5rem "Segoe UI",sans-serif; letter-spacing: -.035em; }
 .contact-actions { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: 1rem; color: #d5e8af; }
+.expert-contact { max-width: 38rem; margin-inline: auto; }
+.expert-contact > p { margin-block: .5rem 1.5rem; }
+.expert-contact form, .expert-contact label { display: grid; gap: .5rem; }
+.expert-contact form { gap: 1rem; }
+.expert-contact :is(input, textarea) {
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--paper);
+}
+.expert-contact textarea { resize: vertical; }
+.expert-contact button:disabled { cursor: default; }
+.expert-contact #expert-status:empty { display: none; }
 @media(max-width: 990px) {
   .home-header .header-inner { flex-wrap: nowrap; gap: .5rem; }
   .home-header .home-nav { width: auto; }
@@ -116,3 +131,86 @@ body:has(#site-menu[open]) { overflow: hidden; }
 
 .home-nav .button[aria-current="page"] { box-shadow: inset 0 0 0 2px #a1b79a; }
 #site-menu a[aria-current="page"] { background: #28593e; }
+
+/* Neowise public shell: one hierarchy, the same navigation on every public route. */
+:root { --site-ink:#173d2a; --site-muted:#4c6454; --site-surface:#fff; --site-line:#d5e3d5; --site-accent:#22583b; --site-focus:#3d733f; }
+body:has(> .home-header) { min-height:100vh; display:flex; flex-direction:column; }
+body:has(> .home-header) > main { flex:1 0 auto; min-width:0; }
+body:has(> .home-header) > .website-footer { margin-top:auto; }
+.home-header { border-bottom:1px solid var(--site-line); background:var(--site-surface); }
+.home-header .header-inner { min-height:76px; justify-content:space-between; gap:16px; flex-wrap:nowrap; }
+.home-header .brand { gap:8px; color:var(--site-ink); font-size:1rem; }
+.home-header .brand b { color:#39754b; }
+.home-header .brand-motion { width:56px; }
+.home-header .home-nav { margin-left:auto; gap:2px; align-items:center; flex-wrap:nowrap; width:auto; }
+.home-header .home-nav a:not(.button) { display:inline-flex; align-items:center; min-height:44px; padding:8px 10px; font-size:.86rem; border-radius:8px; color:var(--site-ink); }
+.home-header .home-nav a:not(.button):is(:hover,[aria-current="page"]) { background:#eaf2e5; color:var(--site-accent); }
+.home-header .home-nav .button { min-height:44px; padding:10px 16px; border-radius:8px; white-space:nowrap; gap:8px; }
+.home-header .site-menu-toggle { display:none; flex-shrink:0; width:44px; height:44px; }
+.home-header :focus-visible, .website-footer :focus-visible { outline:3px solid #79ac65; outline-offset:3px; }
+#site-menu { width:min(360px,92vw); padding:20px; border-radius:0 16px 16px 0; overflow:auto; }
+#site-menu nav { align-items:stretch; gap:4px; }
+#site-menu nav a { padding:12px; white-space:normal; }
+#site-menu form button { width:44px; height:44px; }
+.website-footer { padding:40px 0 8px; color:#f0f6ee; }
+.website-footer .home-footer-grid { grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr) minmax(0,1.2fr); align-items:start; gap:32px; margin-bottom:24px; }
+.website-footer .footer-brand { display:flex; align-items:center; width:fit-content; gap:12px; font-size:1.12rem; letter-spacing:.035em; line-height:1.25; color:#fff; }
+.footer-brand b { color:#d5e8af; font-size:.96rem; }
+.footer-mark { display:grid; place-items:center; width:64px; height:55px; flex:none; border-radius:8px; background:white; padding:6px; }
+.footer-mark img { width:100%; height:100%; object-fit:contain; }
+.website-footer .home-footer-grid p { color:#d8e5d9; max-width:32ch; }
+.website-footer .home-footer-grid h2 { color:#fff; font:600 1rem/1.4 "Segoe UI", sans-serif; letter-spacing:0; margin:0 0 8px; }
+.website-footer .footer-links { align-items:start; align-content:start; gap:0; }
+.website-footer .footer-links a, .website-footer .contact-actions a, .footer-app { display:inline-flex; align-items:center; min-height:44px; padding:8px 0; color:#eaf3e5; white-space:normal; border:0; text-underline-offset:4px; }
+.website-footer .footer-links a:hover, .website-footer .contact-actions a:hover, .footer-app:hover { text-decoration:underline; color:#d5e8af; background:transparent; }
+.website-footer .contact-actions { gap:4px 16px; margin-top:8px; }
+.website-footer address { font-size:.94rem; color:#e1ebdf; overflow-wrap:anywhere; }
+.website-footer .footer-bottom { align-items:center; flex-wrap:wrap; gap:8px; color:#d6e1d4; }
+.website-footer .footer-bottom a { display:inline-flex; align-items:center; min-height:44px; }
+.expert-contact { padding:clamp(20px,4vw,40px); border:1px solid var(--site-line); border-radius:16px; background:white; color:var(--site-ink); }
+.expert-contact h1 { font:650 clamp(1.85rem,4vw,2.5rem)/1.15 "Segoe UI", sans-serif; letter-spacing:-.03em; }
+.expert-contact > p { color:var(--site-muted); line-height:1.6; }
+.expert-contact label { color:var(--site-ink); font-weight:600; }
+.expert-contact :is(input,textarea) { min-width:0; min-height:48px; color:var(--site-ink); background:#f7faf5; border:1px solid #a8bdaa; border-radius:8px; }
+.expert-contact .button { background:var(--site-accent); border-color:var(--site-accent); color:white; box-shadow:none; }
+.expert-contact :focus-visible { outline-color:var(--site-focus); }
+@media(max-width:1100px) {
+ .home-header .header-inner { gap:12px; min-height:68px; }
+ .home-header .home-nav a:not(.button) { display:none; }
+ .home-header .site-menu-toggle { display:grid; }
+ .home-header .brand-motion { width:46px; }
+ .home-header .home-nav .button { padding:10px 12px; }
+}
+@media(max-width:760px) {
+ .website-footer .home-footer-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
+ .website-footer .footer-identity { grid-column:1/-1; }
+}
+@media(max-width:500px) {
+ .home-header .header-inner { gap:8px; }
+ .home-header .brand { gap:4px; font-size:.8rem; }
+ .home-header .brand-motion { width:38px; }
+ .home-header .home-nav .button { font-size:.78rem; padding-inline:8px; }
+ .home-header .home-nav .button span { display:none; }
+ .website-footer .home-footer-grid { grid-template-columns:1fr; gap:20px; }
+ .website-footer .footer-identity { grid-column:auto; }
+ .expert-contact { padding:20px; }
+}
+@media(max-width:390px) {
+ .home-header .brand > span:last-child { display:none; }
+ .home-header .home-nav { margin-left:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .home-header *, .website-footer * { transition:none !important; }
+}
+
+/* Final visual QA pass: keep navigation in reach, stable logo and legible phone header. */
+:root { scroll-padding-top:84px; }
+.home-header { position:sticky; top:0; z-index:10; }
+.home-header .brand-motion img { visibility:visible; }
+.home-header .brand-motion.is-playing img { visibility:hidden; }
+@media(max-width:420px) {
+ .home-header .brand > span:last-child { display:inline; font-size:.78rem; }
+ .home-header .brand > span:last-child b { display:none; }
+ .home-header .brand-motion { width:34px; }
+ .home-header .header-inner { gap:6px; }
+}

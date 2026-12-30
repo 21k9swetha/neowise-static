@@ -1,10 +1,7 @@
   <a class="skip" href="{{skipTarget}}">Skip to content</a>
   <header class="site-header home-header">
     <div class="wrap header-inner">
-      <button type="button" class="site-menu-toggle" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
-        <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <a class="brand" href="/" aria-label="Neowise home">
+      <a class="brand" href="/" aria-label="Neowise EduTech home">
         <span class="brand-motion" aria-hidden="true">
           <img src="/assets/neowise-mark.png" alt="" width="156" height="111">
           <video data-src="/assets/neowise-logo-animation.mp4" width="1080" height="1080" preload="none" muted playsinline></video>
@@ -12,9 +9,12 @@
         <span>NEOWISE <b>EduTech</b></span>
       </a>
       <nav aria-label="Main navigation" class="home-nav">
-        <a href="/#services">Services</a><a href="/#programs">Programs</a><a href="/#projects">Projects</a><a href="/#contact">Contact Us</a>
+        <a href="/">Home</a><a href="/#services">Services</a><a href="/courses">Courses</a><a href="/free-content">Resources</a><a href="/#projects">Projects</a><a href="/contact-us">Contact</a>
         <a class="button" href="/student"{{portalCurrent}}>Student Portal <span aria-hidden="true">→</span></a>
       </nav>
+      <button type="button" class="site-menu-toggle" aria-label="Open website navigation" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
   <dialog id="site-menu" aria-label="Website navigation">
@@ -23,10 +23,12 @@
     <nav aria-label="Website pages">
       <a href="/">Home</a>
       <a href="/#services">Services</a>
-      <a href="/#programs">Programs</a>
+      <a href="/courses">Courses</a>
+      <a href="/free-content">Free resources</a>
       <a href="/#projects">Projects</a>
-      <a href="/#about">About Neowise</a>
-      <a href="/#contact">Contact Us</a>
+      <a href="/about-us">About us</a>
+      <a href="/testimonials">Testimonials</a>
+      <a href="/contact-us">Contact us</a>
       <a class="site-portal-link" href="/student"{{portalCurrent}}>Student Portal →</a>
     </nav>
   </dialog>
@@ -34,12 +36,24 @@
   <footer class="website-footer" id="contact">
     <div class="wrap">
       <div class="home-footer-grid">
-      <section><a class="footer-brand" href="/">Neowise EduTech</a><p>AI-enabled learning and software services.</p></section>
-      <nav aria-label="Footer navigation"><a href="/#services">Services</a><a href="/#programs">Placement programs</a><a href="/#projects">Projects</a><a href="/#about">About Neowise</a><a href="/student"{{portalCurrent}}>Student Portal</a><a href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Android app ↗</a></nav>
-      <section><h2>Contact us</h2>
-      <address>H. No. 2-94/248, SLN P4, Srujana Laxmi Nagar Colony<br>Patelguda, Hyderabad, India · <a href="tel:+917995351695">+91 79953 51695</a></address>
-      <div class="contact-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=2-94%2F248%20SLN%20P4%20Srujana%20Laxmi%20Nagar%20Colony%20Patelguda%20Hyderabad%20India" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a><a href="/student#contact">Student support →</a></div>
-      </section></div>
+        <section class="footer-identity" aria-label="Neowise EduTech">
+          <a class="footer-brand" href="/" aria-label="Neowise EduTech home">
+            <span class="footer-mark"><img src="/assets/neowise-mark.png" alt="" width="156" height="111" loading="lazy"></span>
+            <span>NEOWISE <b>EduTech</b></span>
+          </a>
+          <p>AI-enabled learning and software services.</p>
+          <a class="footer-app" href="https://play.google.com/store/apps/details?id=co.amy.bsxdl">Get the Android app ↗</a>
+        </section>
+        <nav aria-label="Footer resources" class="footer-links">
+          <h2>Explore Neowise</h2>
+          <a href="/about-us">About us</a><a href="/courses">Courses</a><a href="/free-content">Free resources</a><a href="/testimonials">Testimonials</a><a href="/#projects">Projects</a>
+        </nav>
+        <section class="footer-contact">
+          <h2>Support</h2>
+          <address>H. No. 2-94/248, SLN P4, Srujana Laxmi Nagar Colony<br>Patelguda, Hyderabad, India<br><a href="tel:+917995351695">+91 79953 51695</a></address>
+          <div class="contact-actions"><a href="/contact-us">Contact us →</a><a href="https://www.google.com/maps/search/?api=1&amp;query=2-94%2F248%20SLN%20P4%20Srujana%20Laxmi%20Nagar%20Colony%20Patelguda%20Hyderabad%20India" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a><a href="/student#contact">Student support →</a></div>
+        </section>
+      </div>
       <div class="footer-bottom"><span>© <span id="year"></span> Neowise EduTech</span><a href="/admin">Admin sign in</a></div>
     </div>
   </footer>

@@ -29,3 +29,18 @@
 .testimonials-admin .admin-list p { color: var(--muted); font-size: .84rem; margin-top: .3rem; overflow-wrap: anywhere; }
 .testimonials-admin .admin-list button { flex-shrink: 0; }
 @media (max-width: 760px) { .dashboard-grid { grid-template-columns: 1fr; } }
+
+/* Owner tools remain private; responsive typography and controls use the same visual rhythm. */
+.dashboard h1 { font:650 clamp(1.85rem,4vw,2.8rem)/1.15 "Segoe UI",sans-serif; letter-spacing:-.03em; overflow-wrap:anywhere; }
+.dashboard h2 { font:650 clamp(1.15rem,2.4vw,1.5rem)/1.3 "Segoe UI",sans-serif; letter-spacing:0; }
+.dashboard :is(input,select,textarea) { min-height:44px; font-size:1rem; }
+.dashboard .button, .dashboard .text-button { min-height:44px; text-align:center; white-space:normal; overflow-wrap:anywhere; }
+.dashboard .dashboard-title, .dashboard .editor-actions { flex-wrap:wrap; }
+.dashboard .admin-list li > * { min-width:0; overflow-wrap:anywhere; }
+.dashboard .admin-list li button { flex-shrink:0; }
+@media(max-width:480px) {
+ .dashboard.wrap { width:calc(100% - 32px); }
+ .dashboard .panel { padding:16px; }
+ .dashboard .editor-actions .button { flex:1 1 100%; }
+ .dashboard .admin-list li { flex-wrap:wrap; }
+}
